@@ -96,15 +96,17 @@ def validate_request(body):
         if field not in body:
             return f"Missing required field: {field}"
     
-    try:
-        float(body['op1'])
-    except (ValueError, TypeError):
+    if not isinstance(body['op1'], (int, float)):
         return f"Field 'op1' must be a number, got: {type(body['op1']).__name__}"
     
-    try:
-        float(body['op2'])
-    except (ValueError, TypeError):
+    if not isinstance(body['op2'], (int, float)):
         return f"Field 'op2' must be a number, got: {type(body['op2']).__name__}"
+    
+    try:
+        float(body['op1'])
+        float(body['op2'])
+    except (ValueError, TypeError, OverflowError):
+        return "Field 'op1' or 'op2' contains invalid numeric value"
     
     if not isinstance(body['operation'], str):
         return f"Field 'operation' must be a string, got: {type(body['operation']).__name__}"
