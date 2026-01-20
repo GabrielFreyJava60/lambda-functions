@@ -1,0 +1,190 @@
+{
+  "postman_test_cases": [
+    {
+      "name": "Test 1: Health Check (GET)",
+      "method": "GET",
+      "url": "{{API_URL}}/",
+      "expected_status": 200,
+      "expected_response": {
+        "status": "up"
+      }
+    },
+    {
+      "name": "Test 2: Addition",
+      "method": "POST",
+      "url": "{{API_URL}}/",
+      "body": {
+        "op1": 10.5,
+        "op2": 5.5,
+        "operation": "+"
+      },
+      "expected_status": 200,
+      "expected_response_fields": ["MessageId"],
+      "cloudwatch_expected": "Calculation: 10.5 + 5.5 = 16.0"
+    },
+    {
+      "name": "Test 3: Subtraction",
+      "method": "POST",
+      "url": "{{API_URL}}/",
+      "body": {
+        "op1": 100,
+        "op2": 25,
+        "operation": "-"
+      },
+      "expected_status": 200,
+      "cloudwatch_expected": "Calculation: 100.0 - 25.0 = 75.0"
+    },
+    {
+      "name": "Test 4: Multiplication",
+      "method": "POST",
+      "url": "{{API_URL}}/",
+      "body": {
+        "op1": 7,
+        "op2": 6,
+        "operation": "*"
+      },
+      "expected_status": 200,
+      "cloudwatch_expected": "Calculation: 7.0 * 6.0 = 42.0"
+    },
+    {
+      "name": "Test 5: Division",
+      "method": "POST",
+      "url": "{{API_URL}}/",
+      "body": {
+        "op1": 20,
+        "op2": 4,
+        "operation": "/"
+      },
+      "expected_status": 200,
+      "cloudwatch_expected": "Calculation: 20.0 / 4.0 = 5.0"
+    },
+    {
+      "name": "Test 6: Invalid JSON - op1 is string",
+      "method": "POST",
+      "url": "{{API_URL}}/",
+      "body": {
+        "op1": "not a number",
+        "op2": 5.5,
+        "operation": "+"
+      },
+      "expected_status": 400,
+      "expected_response": {
+        "detail": "Field 'op1' must be a number, got: str"
+      }
+    },
+    {
+      "name": "Test 7: Missing field - no op2",
+      "method": "POST",
+      "url": "{{API_URL}}/",
+      "body": {
+        "op1": 10,
+        "operation": "+"
+      },
+      "expected_status": 400,
+      "expected_response": {
+        "detail": "Missing required field: op2"
+      }
+    },
+    {
+      "name": "Test 8: Missing field - no operation",
+      "method": "POST",
+      "url": "{{API_URL}}/",
+      "body": {
+        "op1": 10,
+        "op2": 5
+      },
+      "expected_status": 400,
+      "expected_response": {
+        "detail": "Missing required field: operation"
+      }
+    },
+    {
+      "name": "Test 9: Invalid operation type",
+      "method": "POST",
+      "url": "{{API_URL}}/",
+      "body": {
+        "op1": 10,
+        "op2": 5,
+        "operation": 123
+      },
+      "expected_status": 400,
+      "expected_response": {
+        "detail": "Field 'operation' must be a string, got: int"
+      }
+    },
+    {
+      "name": "Test 10: Empty operation string",
+      "method": "POST",
+      "url": "{{API_URL}}/",
+      "body": {
+        "op1": 10,
+        "op2": 5,
+        "operation": "   "
+      },
+      "expected_status": 400,
+      "expected_response": {
+        "detail": "Field 'operation' cannot be empty"
+      }
+    },
+    {
+      "name": "Test 11: Unknown operation (will succeed in Publisher, fail in Subscriber)",
+      "method": "POST",
+      "url": "{{API_URL}}/",
+      "body": {
+        "op1": 10,
+        "op2": 5,
+        "operation": "^"
+      },
+      "expected_status": 200,
+      "expected_response_fields": ["MessageId"],
+      "cloudwatch_expected": "ValueError: Unknown operation: ^"
+    },
+    {
+      "name": "Test 12: Negative numbers",
+      "method": "POST",
+      "url": "{{API_URL}}/",
+      "body": {
+        "op1": -15.5,
+        "op2": 3.5,
+        "operation": "*"
+      },
+      "expected_status": 200,
+      "cloudwatch_expected": "Calculation: -15.5 * 3.5 = -54.25"
+    },
+    {
+      "name": "Test 13: Division by zero (Python will raise exception)",
+      "method": "POST",
+      "url": "{{API_URL}}/",
+      "body": {
+        "op1": 10,
+        "op2": 0,
+        "operation": "/"
+      },
+      "expected_status": 200,
+      "cloudwatch_expected": "ZeroDivisionError"
+    },
+    {
+      "name": "Test 14: Numbers as strings (should convert)",
+      "method": "POST",
+      "url": "{{API_URL}}/",
+      "body": {
+        "op1": "10.5",
+        "op2": "5.5",
+        "operation": "+"
+      },
+      "expected_status": 200,
+      "cloudwatch_expected": "Calculation: 10.5 + 5.5 = 16.0"
+    },
+    {
+      "name": "Test 15: Malformed JSON",
+      "method": "POST",
+      "url": "{{API_URL}}/",
+      "body": "{ op1: 10, op2: 5, operation: '+' }",
+      "content_type": "text/plain",
+      "expected_status": 400,
+      "expected_response": {
+        "detail": "Invalid JSON format"
+      }
+    }
+  ]
+}

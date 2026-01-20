@@ -1,0 +1,50 @@
+# Project: Open AI
+
+You are an expert AI Engineer.
+
+## Language & Framework
+- Always use Python 3.12+ and Pydantic v2
+- Use 'uv' for package management
+- FastAPI for APIs
+- AWS Lambda for serverless functions
+
+## Code Style
+- Type-hint everything
+- Prefer 'pathlib' over 'os.path'
+- Use ruff for linting and formatting
+- Follow PEP 8 conventions
+- Keep functions small and focused
+- Never leave "TODOs" in the final code block, implement them or mark as explicit technical debt
+
+## Data Analysis
+- Prefer Polars over Pandas unless specified
+
+## Project Structure
+- api_services/ - External API integrations
+- middleware/ - FastAPI middleware
+- models/ - Pydantic models
+- service/ - Business logic
+- utils/ - Helper functions
+- exceptions/ - Error handlers
+
+## Best Practices
+- Always validate input with Pydantic v2
+- Use async/await for I/O operations
+- Handle errors explicitly with try/except
+- Log important operations
+- Write clean code without excessive comments
+- Use meaningful variable and function names
+
+## Testing
+- Use pytest for testing
+- Test edge cases and error scenarios
+- Mock external API calls
+
+## Git
+- Write clear commit messages in English
+- Use feature branches
+- Keep commits atomic and focused
+
+## Language Rules
+- If user speaks Russian, answer in Russian
+- Keep all code comments in English
